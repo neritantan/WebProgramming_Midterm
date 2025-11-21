@@ -40,14 +40,64 @@
         </nav>
     </header>
 
-    <section id="home" class="bg-light text-center py-5" style="margin-top: 56px;">
-        <div class="container py-5">
-            <h1 class="display-4">Welcome to Tech Solutions</h1>
-            <p class="lead">We build the future with code.</p>
-            <a href="#contact" class="btn btn-primary btn-lg">
-                Get Started <i class="bi bi-arrow-right ms-2"></i> </a>
+  <section id="home" style="margin-top: 56px;">
+        
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+            
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+                
+                <div class="carousel-item active" data-bs-interval="5000">
+                    <img src="https://picsum.photos/id/1/1920/600" class="d-block w-100" style="filter: brightness(0.6); object-fit: cover; height: 600px;" alt="Coding">
+                    <div class="carousel-caption d-none d-md-block top-50 translate-middle-y">
+                        <h1 class="display-3 fw-bold">Welcome to Tech Solutions</h1>
+                        <p class="lead">We build the future with code and passion.</p>
+                        <a href="#contact" class="btn btn-primary btn-lg mt-3">
+                            Get Started <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="carousel-item" data-bs-interval="5000">
+                    <img src="https://picsum.photos/id/3/1920/600" class="d-block w-100" style="filter: brightness(0.6); object-fit: cover; height: 600px;" alt="Technology">
+                    <div class="carousel-caption d-none d-md-block top-50 translate-middle-y">
+                        <h1 class="display-3 fw-bold">Innovative Designs</h1>
+                        <p class="lead">Creating seamless user experiences for everyone.</p>
+                        <a href="#team" class="btn btn-outline-light btn-lg mt-3">
+                            Meet Our Team <i class="bi bi-people-fill ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="carousel-item" data-bs-interval="5000">
+                    <img src="https://picsum.photos/id/60/1920/600" class="d-block w-100" style="filter: brightness(0.6); object-fit: cover; height: 600px;" alt="Server">
+                    <div class="carousel-caption d-none d-md-block top-50 translate-middle-y">
+                        <h1 class="display-3 fw-bold">Cloud Power</h1>
+                        <p class="lead">Scalable and secure infrastructure for your business.</p>
+                        <a href="#contact" class="btn btn-success btn-lg mt-3">
+                            Contact Us <i class="bi bi-envelope-fill ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
         </div>
     </section>
+    
 
     <main class="container my-5">
         
