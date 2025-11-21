@@ -4,126 +4,251 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Team - Tech Solutions Inc.</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     
     <style>
-       
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --hover-gradient: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+            --dark-bg: #0f172a;
+            --card-bg: #ffffff;
+            --text-color: #334155;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-color);
+            background-color: #f8fafc; 
+        }
+
+        h1, h2, h3, h4, h5, .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+        }
+
+
+        .navbar {
+            background: rgba(15, 23, 42, 0.85) !important; 
+            backdrop-filter: blur(10px); 
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .navbar-brand {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .carousel-item {
+            height: 85vh;
+            min-height: 400px;
+            position: relative;
+        }
+        
+        .carousel-item img {
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.8));
+        }
+
+        .carousel-caption {
+            bottom: 20%;
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .display-3 { font-size: 2rem; }
+            .lead { font-size: 1rem; }
+            .carousel-item { height: 60vh; }
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            border: none;
+            padding: 10px 30px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: var(--hover-gradient);
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.4);
+        }
+
         .card { 
-            transition: all 0.3s ease; 
-            border-radius: 20px; 
+            background: var(--card-bg);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 24px; 
+            border: 1px solid rgba(0,0,0,0.05);
             overflow: hidden; 
             max-width: 280px; 
             margin: 0 auto; 
         }
         
-        
         .card:hover { 
-            transform: translateY(-10px); 
-            box-shadow: 0 15px 30px rgba(0,0,0,0.15) !important; 
+            transform: translateY(-12px); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important; 
+            border-color: rgba(99, 102, 241, 0.3);
         }
 
-        .social-link { text-decoration: none; color: #6c757d; margin: 0 5px; transition: color 0.2s; }
-        .social-link:hover { color: #0d6efd; }
+        .card-title { color: #1e293b; }
+        .text-primary { color: #6366f1 !important; }
+
+        .social-link { 
+            width: 36px; height: 36px;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: #f1f5f9;
+            border-radius: 50%;
+            color: #64748b; 
+            margin: 0 5px; 
+            transition: all 0.3s; 
+            font-size: 1rem;
+        }
+        .social-link:hover { 
+            background: var(--primary-gradient); 
+            color: white;
+            transform: rotate(360deg);
+        }
+
+        .fade-up {
+            animation: fadeUp 1s ease-out;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        .form-control:focus {
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+            border-color: #6366f1;
+        }
+        .input-group-text {
+            border-radius: 12px 0 0 12px;
+            background: #f8fafc;
+            border-color: #e2e8f0;
+        }
+        .form-control { border-radius: 0 12px 12px 0; }
+        textarea.form-control { border-radius: 12px; }
+
     </style>
 </head>
 <body>
 
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
             <div class="container">
-                <a class="navbar-brand" href="#home"><i class="bi bi-cpu-fill me-2"></i>Tech Solutions Inc.</a>
+                <a class="navbar-brand" href="#home">
+                    <i class="bi bi-cpu-fill me-2 text-white"></i>Tech Solutions
+                </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" href="#home"><i class="bi bi-house-door-fill me-1"></i> Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#team"><i class="bi bi-people-fill me-1"></i> Team</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#contact"><i class="bi bi-envelope-fill me-1"></i> Contact Us</a>
-                        </li>
+                        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+                        <li class="nav-item"><a class="nav-link btn btn-primary text-white px-4 ms-lg-3 mt-2 mt-lg-0" href="#contact">Contact Us</a></li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
 
-  <section id="home" style="margin-top: 56px;">
-        
-        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+    <section id="home">
+        <div id="heroCarousel" class="carousel slide fade-up" data-bs-ride="carousel">
             
             <div class="carousel-indicators">
-                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
             </div>
 
             <div class="carousel-inner">
-                
                 <div class="carousel-item active" data-bs-interval="5000">
-                    <img src="https://picsum.photos/id/1/1920/600" class="d-block w-100" style="filter: brightness(0.6); object-fit: cover; height: 600px;" alt="Coding">
-                    <div class="carousel-caption d-none d-md-block top-50 translate-middle-y">
-                        <h1 class="display-3 fw-bold">Welcome to Tech Solutions</h1>
-                        <p class="lead">We build the future with code and passion.</p>
-                        <a href="#contact" class="btn btn-primary btn-lg mt-3">
-                            Get Started <i class="bi bi-arrow-right ms-2"></i>
-                        </a>
+                    <div class="overlay"></div> <img src="https://picsum.photos/id/1/1920/1080" class="d-block w-100" alt="Coding">
+                    <div class="carousel-caption text-start text-md-center pb-5">
+                        <div class="container">
+                            <span class="badge bg-primary mb-3 px-3 py-2 rounded-pill">Welcome</span>
+                            <h1 class="display-3 fw-bold">We Build the Future</h1>
+                            <p class="lead mb-4">Transforming ideas into digital reality with passion and code.</p>
+                            <a href="#contact" class="btn btn-primary btn-lg">
+                                Get Started <i class="bi bi-arrow-right ms-2"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
                 <div class="carousel-item" data-bs-interval="5000">
-                    <img src="https://picsum.photos/id/3/1920/600" class="d-block w-100" style="filter: brightness(0.6); object-fit: cover; height: 600px;" alt="Technology">
-                    <div class="carousel-caption d-none d-md-block top-50 translate-middle-y">
-                        <h1 class="display-3 fw-bold">Innovative Designs</h1>
-                        <p class="lead">Creating seamless user experiences for everyone.</p>
-                        <a href="#team" class="btn btn-outline-light btn-lg mt-3">
-                            Meet Our Team <i class="bi bi-people-fill ms-2"></i>
-                        </a>
+                    <div class="overlay"></div>
+                    <img src="https://picsum.photos/id/3/1920/1080" class="d-block w-100" alt="Technology">
+                    <div class="carousel-caption text-start text-md-center pb-5">
+                        <div class="container">
+                            <span class="badge bg-info mb-3 px-3 py-2 rounded-pill">Innovation</span>
+                            <h1 class="display-3 fw-bold">Innovative Designs</h1>
+                            <p class="lead mb-4">Creating seamless and stunning user experiences for everyone.</p>
+                            <a href="#team" class="btn btn-outline-light btn-lg">
+                                Meet Our Team <i class="bi bi-people-fill ms-2"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
                 <div class="carousel-item" data-bs-interval="5000">
-                    <img src="https://picsum.photos/id/60/1920/600" class="d-block w-100" style="filter: brightness(0.6); object-fit: cover; height: 600px;" alt="Server">
-                    <div class="carousel-caption d-none d-md-block top-50 translate-middle-y">
-                        <h1 class="display-3 fw-bold">Cloud Power</h1>
-                        <p class="lead">Scalable and secure infrastructure for your business.</p>
-                        <a href="#contact" class="btn btn-success btn-lg mt-3">
-                            Contact Us <i class="bi bi-envelope-fill ms-2"></i>
-                        </a>
+                    <div class="overlay"></div>
+                    <img src="https://picsum.photos/id/60/1920/1080" class="d-block w-100" alt="Server">
+                    <div class="carousel-caption text-start text-md-center pb-5">
+                        <div class="container">
+                            <span class="badge bg-success mb-3 px-3 py-2 rounded-pill">Security</span>
+                            <h1 class="display-3 fw-bold">Cloud Power</h1>
+                            <p class="lead mb-4">Scalable, secure, and robust infrastructure for your business.</p>
+                            <a href="#contact" class="btn btn-primary btn-lg">
+                                Contact Us <i class="bi bi-envelope-fill ms-2"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
-
             </div>
-
+            
             <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
+                <span class="carousel-control-prev-icon"></span>
             </button>
             <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
+                <span class="carousel-control-next-icon"></span>
             </button>
         </div>
     </section>
-    
 
     <main class="container my-5">
         
         <section id="team" class="team-section text-center py-5">
-            <h2 class="mb-5 fw-bold">Meet Our Team</h2>
+            <span class="text-primary fw-bold text-uppercase small ls-2">Our Experts</span>
+            <h2 class="mb-5 fw-bold display-5">Meet The Team</h2>
             
             <div class="row justify-content-center g-4">
                 
-                <div class="col-lg-3 col-md-6"> <article class="card shadow-sm h-100 border-0">
-                        <img src="https://ui-avatars.com/api/?name=Mehmet+Nurhan&background=random&size=256" class="card-img-top" alt="Mehmet Nurhan">
-                        <div class="card-body p-3"> <h3 class="card-title h5 fw-bold">Mehmet Nurhan</h3> <p class="card-text text-primary small fw-bold mb-1">CEO</p>
-                            <p class="card-text text-muted small">Visionary leader with 15 years of experience.</p>
-                            <div class="d-flex justify-content-center mt-2">
+                <div class="col-lg-3 col-md-6">
+                    <article class="card h-100">
+                        <img src="https://ui-avatars.com/api/?name=Mehmet+Nurhan&background=6366f1&color=fff&size=256" class="card-img-top" alt="Mehmet Nurhan">
+                        <div class="card-body p-4">
+                            <h3 class="card-title h5 fw-bold">Mehmet Nurhan</h3>
+                            <p class="card-text text-primary small fw-bold mb-1">CEO & Founder</p>
+                            <p class="card-text text-muted small">Visionary leader guiding the tech revolution.</p>
+                            <div class="d-flex justify-content-center mt-3">
                                 <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
                                 <a href="#" class="social-link"><i class="bi bi-twitter-x"></i></a>
                                 <a href="#" class="social-link"><i class="bi bi-envelope"></i></a>
@@ -133,13 +258,13 @@
                 </div>
 
                 <div class="col-lg-3 col-md-6">
-                    <article class="card shadow-sm h-100 border-0">
-                        <img src="https://ui-avatars.com/api/?name=Ali+Ozturk&background=random&size=256" class="card-img-top" alt="Ali Ozturk">
-                        <div class="card-body p-3">
+                    <article class="card h-100">
+                        <img src="https://ui-avatars.com/api/?name=Ali+Ozturk&background=8b5cf6&color=fff&size=256" class="card-img-top" alt="Ali Ozturk">
+                        <div class="card-body p-4">
                             <h3 class="card-title h5 fw-bold">Ali Ozturk</h3>
                             <p class="card-text text-primary small fw-bold mb-1">CTO</p>
-                            <p class="card-text text-muted small">Expert in full-stack and cloud architecture.</p>
-                            <div class="d-flex justify-content-center mt-2">
+                            <p class="card-text text-muted small">Architecting scalable cloud solutions.</p>
+                            <div class="d-flex justify-content-center mt-3">
                                 <a href="#" class="social-link"><i class="bi bi-github"></i></a>
                                 <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
                                 <a href="#" class="social-link"><i class="bi bi-stack-overflow"></i></a>
@@ -149,44 +274,43 @@
                 </div>
 
                 <div class="col-lg-3 col-md-6">
-                    <article class="card shadow-sm h-100 border-0">
-                        <img src="https://ui-avatars.com/api/?name=Elif+Yilmaz&background=random&size=256" class="card-img-top" alt="Elif Yılmaz">
-                        <div class="card-body p-3">
+                    <article class="card h-100">
+                        <img src="https://ui-avatars.com/api/?name=Elif+Yilmaz&background=ec4899&color=fff&size=256" class="card-img-top" alt="Elif Yılmaz">
+                        <div class="card-body p-4">
                             <h3 class="card-title h5 fw-bold">Elif Yılmaz</h3>
                             <p class="card-text text-primary small fw-bold mb-1">Lead Designer</p>
-                            <p class="card-text text-muted small">Creative mind behind our stunning UI/UX designs.</p>
-                             <div class="d-flex justify-content-center mt-2">
-                                <a href="#" class="social-link"><i class="bi bi-dribbble"></i></a> 
+                            <p class="card-text text-muted small">Creating pixel-perfect UI experiences.</p>
+                            <div class="d-flex justify-content-center mt-3">
+                                <a href="#" class="social-link"><i class="bi bi-dribbble"></i></a>
                                 <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
-                                <a href="#" class="social-link"><i class="bi bi-behance"></i></a>
                             </div>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-lg-3 col-md-6">
-                    <article class="card shadow-sm h-100 border-0">
-                        <img src="https://ui-avatars.com/api/?name=Burak+Demir&background=random&size=256" class="card-img-top" alt="Burak Demir">
-                        <div class="card-body p-3">
+                    <article class="card h-100">
+                        <img src="https://ui-avatars.com/api/?name=Burak+Demir&background=10b981&color=fff&size=256" class="card-img-top" alt="Burak Demir">
+                        <div class="card-body p-4">
                             <h3 class="card-title h5 fw-bold">Burak Demir</h3>
-                            <p class="card-text text-primary small fw-bold mb-1">Senior Backend Dev</p>
-                            <p class="card-text text-muted small">Specialist in Python, Django and databases.</p>
-                            <div class="d-flex justify-content-center mt-2">
+                            <p class="card-text text-primary small fw-bold mb-1">Backend Lead</p>
+                            <p class="card-text text-muted small">Python & Database wizardry.</p>
+                            <div class="d-flex justify-content-center mt-3">
                                 <a href="#" class="social-link"><i class="bi bi-github"></i></a>
                                 <a href="#" class="social-link"><i class="bi bi-terminal"></i></a>
                             </div>
                         </div>
                     </article>
                 </div>
-
+                
                 <div class="col-lg-3 col-md-6">
-                    <article class="card shadow-sm h-100 border-0">
-                        <img src="https://ui-avatars.com/api/?name=Selin+Kaya&background=random&size=256" class="card-img-top" alt="Selin Kaya">
-                        <div class="card-body p-3">
+                    <article class="card h-100">
+                        <img src="https://ui-avatars.com/api/?name=Selin+Kaya&background=f59e0b&color=fff&size=256" class="card-img-top" alt="Selin Kaya">
+                        <div class="card-body p-4">
                             <h3 class="card-title h5 fw-bold">Selin Kaya</h3>
                             <p class="card-text text-primary small fw-bold mb-1">Project Manager</p>
-                            <p class="card-text text-muted small">Ensures agile workflows and timely delivery.</p>
-                            <div class="d-flex justify-content-center mt-2">
+                            <p class="card-text text-muted small">Keeping projects agile and on track.</p>
+                            <div class="d-flex justify-content-center mt-3">
                                 <a href="#" class="social-link"><i class="bi bi-kanban"></i></a>
                                 <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
                             </div>
@@ -195,45 +319,43 @@
                 </div>
 
                 <div class="col-lg-3 col-md-6">
-                    <article class="card shadow-sm h-100 border-0">
-                        <img src="https://ui-avatars.com/api/?name=Ferhat+Yetim&background=random&size=256" class="card-img-top" alt="Ferhat Yetim">
-                        <div class="card-body p-3">
+                    <article class="card h-100">
+                        <img src="https://ui-avatars.com/api/?name=Ferhat+Yetim&background=06b6d4&color=fff&size=256" class="card-img-top" alt="Ferhat Yetim">
+                        <div class="card-body p-4">
                             <h3 class="card-title h5 fw-bold">Ferhat Yetim</h3>
-                            <p class="card-text text-primary small fw-bold mb-1">Lead Product Designer</p>
-                            <p class="card-text text-muted small">Crafting intuitive user experiences and visual identities.</p>
-                            <div class="d-flex justify-content-center mt-2">
+                            <p class="card-text text-primary small fw-bold mb-1">Product Designer</p>
+                            <p class="card-text text-muted small">Shaping the future of product interaction.</p>
+                            <div class="d-flex justify-content-center mt-3">
                                 <a href="#" class="social-link"><i class="bi bi-palette-fill"></i></a>
                                 <a href="#" class="social-link"><i class="bi bi-dribbble"></i></a>
-                                <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
                             </div>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-lg-3 col-md-6">
-                    <article class="card shadow-sm h-100 border-0">
-                        <img src="https://ui-avatars.com/api/?name=Mert+Kavalci&background=random&size=256" class="card-img-top" alt="Mert Kavalcı">
-                        <div class="card-body p-3">
+                    <article class="card h-100">
+                        <img src="https://ui-avatars.com/api/?name=Mert+Kavalci&background=ef4444&color=fff&size=256" class="card-img-top" alt="Mert Kavalcı">
+                        <div class="card-body p-4">
                             <h3 class="card-title h5 fw-bold">Mert Kavalcı</h3>
-                            <p class="card-text text-primary small fw-bold mb-1">Cybersecurity Analyst</p>
-                            <p class="card-text text-muted small">Safeguarding our digital assets with advanced security protocols.</p>
-                            <div class="d-flex justify-content-center mt-2">
+                            <p class="card-text text-primary small fw-bold mb-1">Cybersecurity</p>
+                            <p class="card-text text-muted small">Shielding systems from digital threats.</p>
+                            <div class="d-flex justify-content-center mt-3">
                                 <a href="#" class="social-link"><i class="bi bi-shield-lock-fill"></i></a>
                                 <a href="#" class="social-link"><i class="bi bi-bug-fill"></i></a>
-                                <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
                             </div>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-lg-3 col-md-6">
-                    <article class="card shadow-sm h-100 border-0">
-                        <img src="https://ui-avatars.com/api/?name=Caner+Yildiz&background=random&size=256" class="card-img-top" alt="Caner Yıldız">
-                        <div class="card-body p-3">
+                    <article class="card h-100">
+                        <img src="https://ui-avatars.com/api/?name=Caner+Yildiz&background=3b82f6&color=fff&size=256" class="card-img-top" alt="Caner Yıldız">
+                        <div class="card-body p-4">
                             <h3 class="card-title h5 fw-bold">Caner Yıldız</h3>
-                            <p class="card-text text-primary small fw-bold mb-1">DevOps Engineer</p>
-                            <p class="card-text text-muted small">Master of CI/CD pipelines and server security.</p>
-                            <div class="d-flex justify-content-center mt-2">
+                            <p class="card-text text-primary small fw-bold mb-1">DevOps</p>
+                            <p class="card-text text-muted small">Master of CI/CD and infrastructure.</p>
+                            <div class="d-flex justify-content-center mt-3">
                                 <a href="#" class="social-link"><i class="bi bi-server"></i></a>
                                 <a href="#" class="social-link"><i class="bi bi-ubuntu"></i></a>
                             </div>
@@ -244,42 +366,59 @@
             </div>
         </section>
 
-        <section id="contact" class="py-5 mt-5 border-top">
-            <div class="text-center mb-4">
-                <h2><i class="bi bi-chat-dots-fill me-2"></i>Contact Us</h2>
-                <p>Ready to start a project?</p>
-            </div>
-            <div class="row justify-content-center">
-                <div class="col-md-6">
-                    <form>
-                        <div class="mb-3">
-                            <label class="form-label">Email address</label>
-                            <div class="input-group">
-                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                                <input type="email" class="form-control" placeholder="name@example.com">
+        <section id="contact" class="py-5 mt-5 border-top border-light">
+            <div class="row justify-content-center align-items-center">
+                <div class="col-lg-5 text-center text-lg-start mb-4 mb-lg-0">
+                    <h2 class="fw-bold display-6 mb-3">Let's Start a Project</h2>
+                    <p class="lead text-muted">Have an idea? We have the skills to make it happen. Drop us a message.</p>
+                    <div class="mt-4">
+                        <div class="d-flex align-items-center mb-3 justify-content-center justify-content-lg-start">
+                            <i class="bi bi-geo-alt-fill text-primary fs-4 me-3"></i>
+                            <span>Sivas, Turkey</span>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-center justify-content-lg-start">
+                            <i class="bi bi-envelope-fill text-primary fs-4 me-3"></i>
+                            <span>hello@techsolutions.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card p-4 shadow-lg border-0">
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold small text-muted">Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" class="form-control" placeholder="name@company.com">
+                                </div>
                             </div>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Message</label>
-                            <textarea class="form-control" rows="3"></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-dark w-100">
-                            Send Message <i class="bi bi-send-fill ms-2"></i> </button>
-                    </form>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold small text-muted">Your Message</label>
+                                <textarea class="form-control" rows="4" placeholder="Tell us about your project..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
+                                Send Message <i class="bi bi-send-fill ms-2"></i>
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <footer class="bg-dark text-white text-center py-4 mt-auto">
+    <footer class="bg-dark text-white text-center py-5 mt-auto">
         <div class="container">
-            <p class="mb-0">&copy; 2024 Tech Solutions Inc.</p>
-            <div class="mt-2">
-                <a href="#" class="text-white me-2"><i class="bi bi-twitter-x"></i></a>
-                <a href="#" class="text-white me-2"><i class="bi bi-facebook"></i></a>
-                <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+            <h4 class="fw-bold mb-3">Tech Solutions Inc.</h4>
+            <p class="text-white-50 mb-4">Building the future, one line of code at a time.</p>
+            <div class="d-flex justify-content-center gap-3 mb-4">
+                <a href="#" class="text-white fs-4"><i class="bi bi-twitter-x"></i></a>
+                <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="text-white fs-4"><i class="bi bi-linkedin"></i></a>
             </div>
+            <p class="mb-0 small text-white-50">&copy; 2024 Tech Solutions Inc. All rights reserved.</p>
         </div>
     </footer>
 
